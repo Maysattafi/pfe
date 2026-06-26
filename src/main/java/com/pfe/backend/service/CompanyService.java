@@ -8,4 +8,21 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class CompanyService {
+    private final CompanyRepository companyRepository;
+
+    public List<Company> getAllCompanies() {
+        return companyRepository.findAll();
+    }
+
+    public Optional<Company> getCompanyById(String id) {
+        return companyRepository.findById(id);
+    }
+
+    public Company saveCompany(Company company) {
+        return companyRepository.save(company);
+    }
+
+    public void deleteCompany(String id) {
+        companyRepository.deleteById(id);
+    }
 }
